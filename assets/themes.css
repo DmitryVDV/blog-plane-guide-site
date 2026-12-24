@@ -1,0 +1,95 @@
+/* Each theme is a full token set. Because tokens hang on [data-theme], any
+   element can preview another theme: the switcher cards use exactly this. */
+
+[data-theme="daybreak"] {
+  color-scheme: light;
+  --bg: #eef4f1; --surface: #ffffff; --surface-2: #e2ece7;
+  --ink: #12312b; --muted: #48635c; --line: #bccfc7; --control: #6d8a81;
+  --accent: #0b5a4c; --on-accent: #ffffff; --accent-text: #0b5a4c;
+  --spark: #f3a35c; --focus: #b2480a; --warn-bg: #fdeedd; --warn-ink: #6b3207;
+  --radius: 14px; --radius-control: 999px; --bw: 1px;
+  --shadow: 0 1px 2px rgb(18 49 43 / .06), 0 14px 34px -18px rgb(18 49 43 / .28);
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, Georgia, serif;
+  --body: "Avenir Next", Avenir, "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --display-weight: 500; --display-track: -.022em; --display-scale: 1; --display-case: none;
+  --bg-art: linear-gradient(180deg, #cfe3e4 0, #eef4f1 460px);
+}
+
+[data-theme="night-flight"] {
+  color-scheme: dark;
+  --bg: #131329; --surface: #1d1d3a; --surface-2: #292950;
+  --ink: #efedf8; --muted: #b6b2d2; --line: #3c3b68; --control: #7f7bb0;
+  --accent: #f1d482; --on-accent: #1d1938; --accent-text: #f1d482;
+  --spark: #e58fa8; --focus: #8fd3f4; --warn-bg: #3d2a45; --warn-ink: #ffd9e3;
+  --radius: 6px; --radius-control: 6px; --bw: 1px;
+  --shadow: 0 24px 50px -28px rgb(0 0 0 / .8);
+  --display: Optima, Candara, "URW Classico", "Noto Sans", Ubuntu, sans-serif;
+  --body: Optima, Candara, "Noto Sans", Ubuntu, sans-serif;
+  --display-weight: 400; --display-track: -.012em; --display-scale: .98; --display-case: none;
+  --bg-art:
+    radial-gradient(1.4px 1.4px at 40px 60px, rgb(255 255 255 / .38) 99%, transparent),
+    radial-gradient(1px 1px at 170px 150px, rgb(207 202 255 / .38) 99%, transparent),
+    radial-gradient(1.6px 1.6px at 260px 40px, rgb(241 212 130 / .5) 99%, transparent),
+    radial-gradient(1px 1px at 310px 230px, rgb(255 255 255 / .38) 99%, transparent),
+    radial-gradient(1px 1px at 90px 270px, rgb(182 178 210 / .38) 99%, transparent);
+  --bg-art-size: 340px 300px;
+}
+
+[data-theme="signal"] {
+  color-scheme: light;
+  --bg: #ffd21f; --surface: #ffffff; --surface-2: #fff0ac;
+  --ink: #0d0d0d; --muted: #3d3820; --line: #0d0d0d; --control: #0d0d0d;
+  --accent: #1c2bff; --on-accent: #ffffff; --accent-text: #1622cc;
+  --spark: #ff4d2e; --focus: #c4006a; --warn-bg: #ffe0d9; --warn-ink: #5e1200;
+  --radius: 0px; --radius-control: 0px; --bw: 2px;
+  --shadow: 6px 6px 0 #0d0d0d;
+  --display: "Avenir Next Condensed", "Arial Narrow", "Liberation Sans Narrow", "Ubuntu Condensed", "Noto Sans", Impact, sans-serif;
+  --body: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --display-weight: 800; --display-track: -.025em; --display-scale: 1.14; --display-case: none;
+  --bg-art: none;
+}
+
+[data-theme="blueprint"] {
+  color-scheme: dark;
+  --bg: #0f3f7a; --surface: #0b3163; --surface-2: #174c8d;
+  --ink: #f3f8ff; --muted: #c0d6f2; --line: #5f8fc8; --control: #9cc0ec;
+  --accent: #ffffff; --on-accent: #0b3163; --accent-text: #ffffff;
+  --spark: #ffb36b; --focus: #ffd166; --warn-bg: #5a3a1e; --warn-ink: #ffe6cc;
+  --radius: 2px; --radius-control: 2px; --bw: 1px;
+  --shadow: none;
+  --display: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+  --body: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --display-weight: 500; --display-track: -.055em; --display-scale: .84; --display-case: none;
+  --bg-art:
+    linear-gradient(rgb(255 255 255 / .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .09) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+  --bg-art-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+[data-theme="petal"] {
+  color-scheme: light;
+  --bg: #fbe4e8; --surface: #fff8f8; --surface-2: #f6d2d9;
+  --ink: #47102a; --muted: #7a3f58; --line: #e3aebb; --control: #ad6a82;
+  --accent: #a3154f; --on-accent: #ffffff; --accent-text: #98124a;
+  --spark: #f2693c; --focus: #3d3ab8; --warn-bg: #ffe5cf; --warn-ink: #672a05;
+  --radius: 30px; --radius-control: 999px; --bw: 1px;
+  --shadow: 0 20px 44px -30px rgb(163 21 79 / .5);
+  --display: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, Nunito, Ubuntu, "Segoe UI", sans-serif;
+  --body: ui-rounded, "SF Pro Rounded", Quicksand, Nunito, Ubuntu, "Segoe UI", sans-serif;
+  --display-weight: 650; --display-track: -.03em; --display-scale: .97; --display-case: none;
+  --bg-art:
+    radial-gradient(circle at 96% 8%, #f8c6b4 0 170px, transparent 171px),
+    radial-gradient(circle at -2% 78%, #f6cfda 0 230px, transparent 231px);
+}
+
+/* On paper every theme becomes black on white and keeps only its type and shapes. */
+@media print {
+  html[data-theme] {
+    color-scheme: light;
+    --bg: #fff; --surface: #fff; --surface-2: #f3f3f3; --ink: #000; --muted: #333;
+    --line: #999; --control: #666; --accent: #000; --on-accent: #fff; --accent-text: #000;
+    --spark: #555; --warn-bg: #fff; --warn-ink: #000; --shadow: none; --bg-art: none;
+  }
+}

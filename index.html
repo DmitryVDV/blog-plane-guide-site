@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="daybreak">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Blog Plane Guide</title>
+  <meta name="description" content="A private, local guide that turns one yearly goal into three methods and a one-page plan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5a4c'/%3E%3Cpath d='M5 15 27 6 20 26l-5-7z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("bpg.theme") || sessionStorage.getItem("bpg.theme") || "daybreak"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/themes.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip">Skip to content</a>
+  <header class="site-header no-print">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 15 29 4 21 28l-6-9z" fill="currentColor"/><path d="M29 4 15 19v8l4-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/></svg>
+      <span>Blog Plane Guide</span>
+    </a>
+    <nav aria-label="Main" id="nav">
+      <a href="#/methods" data-nav="methods">Methods</a>
+      <a href="#/about/how" data-nav="about">How it works</a>
+      <button type="button" class="theme-button" id="theme-button" aria-haspopup="dialog"><span class="theme-dot" aria-hidden="true"></span><span class="sr-only">Theme: </span><span id="theme-name">Daybreak</span></button>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><p class="noscript">This guide needs JavaScript to run. The full text is also in the docs folder.</p></noscript>
+  </main>
+  <footer class="site-footer no-print">
+    <p>Your answers stay in this browser. Nothing is sent anywhere.</p>
+    <button type="button" class="link-button" id="clear-data">Clear my data</button>
+  </footer>
+  <dialog id="theme-dialog" aria-labelledby="theme-title"></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
