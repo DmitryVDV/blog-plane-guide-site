@@ -9,7 +9,14 @@
   <meta name="description" content="A private, local guide that turns one yearly goal into three methods and a one-page plan.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5a4c'/%3E%3Cpath d='M5 15 27 6 20 26l-5-7z' fill='%23fff'/%3E%3C/svg%3E">
   <script>
-    try { document.documentElement.dataset.theme = localStorage.getItem("bpg.theme") || sessionStorage.getItem("bpg.theme") || "daybreak"; } catch (e) {}
+    var storedLang = null, storedTheme = null;
+    try { storedLang = localStorage.getItem("bpg.lang"); storedTheme = localStorage.getItem("bpg.theme"); } catch (e) {}
+    try { if (storedLang !== "ru" && storedLang !== "en") storedLang = sessionStorage.getItem("bpg.lang"); if (!storedTheme) storedTheme = sessionStorage.getItem("bpg.theme"); } catch (e) {}
+    var browserLangs = navigator.languages || [navigator.language || "en"];
+    var lang = storedLang === "ru" || storedLang === "en" ? storedLang : (browserLangs.some(function (x) { return String(x || "").toLowerCase().indexOf("ru") === 0; }) ? "ru" : "en");
+    globalThis.BPG_LANG = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.theme = storedTheme || "daybreak";
   </script>
   <link rel="stylesheet" href="assets/themes.css">
   <link rel="stylesheet" href="assets/styles.css">
@@ -24,20 +31,26 @@
     <nav aria-label="Main" id="nav">
       <a href="#/methods" data-nav="methods">Methods</a>
       <a href="#/about/how" data-nav="about">How it works</a>
-      <button type="button" class="theme-button" id="theme-button" aria-haspopup="dialog"><span class="theme-dot" aria-hidden="true"></span><span class="sr-only">Theme: </span><span id="theme-name">Daybreak</span></button>
+      <button type="button" class="theme-button" id="theme-button" aria-haspopup="dialog"><span class="theme-dot" aria-hidden="true"></span><span class="sr-only" id="theme-prefix">Theme: </span><span id="theme-name">Daybreak</span></button>
+      <div class="language-switch" id="language-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" aria-pressed="false" aria-label="Switch to Russian">RU</button>
+        <button type="button" data-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+      </div>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <noscript><p class="noscript">This guide needs JavaScript to run. The full text is also in the docs folder.</p></noscript>
+    <noscript><p class="noscript">This guide needs JavaScript to run. The full text is also in the docs folder.<br>Для работы гида нужен JavaScript. Полный текст также находится в папке с документами.</p></noscript>
   </main>
   <footer class="site-footer no-print">
-    <p>Your answers stay in this browser. Nothing is sent anywhere.</p>
+    <p id="privacy-note">Your answers stay in this browser. Nothing is sent anywhere.</p>
     <button type="button" class="link-button" id="clear-data">Clear my data</button>
+    <p class="rights-notice" id="rights-notice">© 2026 Blog Plane Guide. All rights reserved. Reposting, copying, publishing elsewhere, or using these materials in any way is permitted only with the author’s permission.</p>
   </footer>
   <dialog id="theme-dialog" aria-labelledby="theme-title"></dialog>
   <dialog id="confirm-dialog" aria-labelledby="confirm-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="assets/data.js"></script>
+  <script src="assets/i18n.js"></script>
   <script src="assets/engine.js"></script>
   <script src="assets/app.js"></script>
 </body>
